@@ -1,0 +1,25 @@
+name: Extract zip
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip and clean up
+        run: |
+          unzip -o openworld-dec24-v2-src.zip
+          rm -f openworld-dec24-v2-src.zip
+          rm -f .github/workflows/extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git commit -m "Extract openworld-dec24-v2-src.zip"
+          git push
